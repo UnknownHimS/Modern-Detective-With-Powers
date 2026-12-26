@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;900&display=swap');
+*{box-sizing:border-box;margin:0;-webkit-user-select:none;user-select:none}
+body{font-family:Nunito,sans-serif;background:#14213d;color:#fff;min-height:100vh}
+h1,h2,.btn{font-family:Bungee,sans-serif;font-weight:400}
+.btn{display:inline-block;background:#ffb000;color:#14213d;border:3px solid #fff;border-radius:10px;padding:12px 18px;font-size:16px;text-decoration:none;cursor:pointer}
+.card{background:#1f3158;border:3px solid #fff;border-radius:16px;padding:20px;max-width:420px;width:100%}
