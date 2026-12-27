@@ -4,7 +4,7 @@
 .man{display:flex;gap:8px;background:#fff;border:4px solid #111;padding:6px;color:#000}.man svg{width:96px;height:96px;flex:none;border:3px solid #111}.man p{align-self:center;border:3px solid #111;border-radius:22px;padding:10px 14px;font-weight:900;font-size:18px;flex:1}.man small{display:block;color:#7b2cff}
 .sub{text-align:center;font-size:24px;font-weight:900;-webkit-text-stroke:4px #000;paint-order:stroke fill}
 #next{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));font:900 18px sans-serif;background:#ffb000;color:#14213d;border:3px solid #fff;border-radius:10px;padding:12px 24px}</style></head><body>
-<div id="box"></div><button id="next">Next</button><div id="pow" style="position:fixed;inset:0;display:none;place-items:center;pointer-events:none;background:#f002;font:900 64px sans-serif;-webkit-text-stroke:8px #000;paint-order:stroke fill">POW!</div>
+<div id="vig" style="position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 25%,#300 100%)"></div><div id="box"></div><button id="next">Next</button><div id="pow" style="position:fixed;inset:0;display:none;place-items:center;pointer-events:none;background:#f002;font:900 64px sans-serif;-webkit-text-stroke:8px #000;paint-order:stroke fill">POW!</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,$=i=>document.getElementById(i),X=p=>(p-768)/100,Z=p=>(p-585)/100,R=Math.random;
@@ -29,7 +29,7 @@ const bc=document.createElement('canvas');bc.width=1024;bc.height=200;const bg=b
 bg.fillStyle='#21443a';bg.fillRect(0,0,1024,200);
 box(6.2,1.38,.06,0x9aa0ae,X(709),1.65,Z(226));add(new T.PlaneGeometry(6.05,1.22),new T.MeshBasicMaterial({map:bt}),X(709),1.65,Z(230));box(6.1,.05,.14,0x8d93a2,X(709),.98,Z(232));
 const lesson='CRIMINOLOGY 101    Evidence and Motive\n1. Secure the scene\n2. Every contact leaves a trace\n3. Question what does not fit';let wrote=0;
-function chalk(n){bg.fillStyle='#21443a';bg.fillRect(0,0,1024,200);bg.fillStyle='#eef3ee';bg.font='30px cursive';lesson.slice(0,n).split('\n').forEach((s,i)=>bg.fillText(s,40,45+i*44));bt.needsUpdate=true}chalk(34);
+function chalk(n){bg.fillStyle='#21443a';bg.fillRect(0,0,1024,200);bg.fillStyle='#eef3ee';bg.font='38px cursive';lesson.slice(0,n).split('\n').forEach((s,i)=>bg.fillText(s,40,45+i*44));bt.needsUpdate=true}chalk(0);
 box(1.25,.75,.07,0x0c0e14,X(305),2.3,Z(226));
 const clock=new T.Group();clock.position.set(X(1081),2.45,Z(227));sc.add(clock);add(new T.CircleGeometry(.3,32),B(0xffffff),0,0,0,clock);add(new T.TorusGeometry(.3,.025,8,32),L(0x222536),0,0,0,clock);
 const hand=(len,w)=>{const g=new T.Group();g.position.z=.02;clock.add(g);box(w,len,.01,B(0x111111),0,len/2,0,g);return g},hr=hand(.15,.025),mn=hand(.23,.016);hr.rotation.z=2.094;
@@ -39,9 +39,9 @@ for(const[x,z,y]of[[153,250,1],[1186,245,1.5],[140,830,1.1],[1393,800,.9]]){box(
 box(1,2.3,.1,0x333a5c,X(1348),1.15,Z(230));box(.45,.4,.02,B(0xbfe0ff),X(1350),1.65,Z(237));box(.14,.04,.06,0xd8d8d8,X(1315),1.05,Z(240));
 box(2.1,.08,.75,0x8b6844,X(973),.8,Z(262));box(2,.76,.05,0x5a4030,X(973),.38,Z(295));box(.5,.03,.35,0x1f2d55,X(935),.86,Z(260));cyl(.05,.05,.14,0x222233,X(1045),.92,Z(255));
 /* desks */
-const COL=[408,626,842,1072],ROW=[378,497,616,736,856];
+const chairs={},COL=[408,626,842,1072],ROW=[378,497,616,736,856];
 for(const x of COL)for(const z of ROW){const g=new T.Group();g.position.set(X(x),0,Z(z));sc.add(g);box(1.3,.06,.55,0x9a7050,0,.76,0,g);box(1.2,.14,.45,0x3a3f55,0,.66,0,g);for(const a of[-.6,.6])for(const b of[-.22,.22])box(.05,.75,.05,0x6d7488,a,.37,b,g);
-box(.62,.07,.45,0x1f2d55,0,.46,.52,g);box(.62,.4,.06,0x1f2d55,0,.78,.76,g);for(const a of[-.27,.27])box(.04,.46,.04,0x6d7488,a,.23,.6,g);box(.3,.02,.22,0xf4f1e6,-.1,.8,.05,g)}
+const ch=new T.Group();g.add(ch);chairs[x+"_"+z]=ch;if(x==626&&z==856)window.myChair=ch;box(.62,.07,.45,0x1f2d55,0,.39,.52,ch);box(.62,.4,.06,0x1f2d55,0,.78,.76,ch);for(const a of[-.27,.27])box(.04,.39,.04,0x6d7488,a,.195,.6,ch);box(.3,.02,.22,0xf4f1e6,-.1,.8,.05,g)}
 /* people: painted face, hair style, private college uniform */
 function face(o){return tex(512,256,g=>{g.fillStyle=o.skin;g.fillRect(0,0,512,256);const cx=128;
 for(const s of[-1,1]){const x=cx+s*28,y=124;g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,15,o.eh,s*o.tilt,0,7);g.fill();g.fillStyle=o.eye;g.beginPath();g.arc(x,y+1,Math.min(8,o.eh),0,7);g.fill();g.fillStyle='#111';g.beginPath();g.arc(x,y+1,4,0,7);g.fill();g.fillStyle='#fff';g.fillRect(x+1,y-4,4,4);
@@ -51,24 +51,25 @@ if(o.glasses){g.beginPath();g.moveTo(cx-8,120);g.lineTo(cx+8,120);g.stroke()}g.s
 g.strokeStyle=o.girl?'#b0384c':'#7a3b34';g.lineWidth=o.girl?7:4;g.beginPath();g.moveTo(cx-13,171);g.quadraticCurveTo(cx,171+o.smile,cx+13,171);g.stroke();if(o.freck){g.fillStyle='#8a5a3a88';for(let i=0;i<14;i++)g.fillRect(cx-40+R()*80,137+R()*14,3,3)}})}
 function person(o){const g=new T.Group();sc.add(g);const navy=0x17234a,skin=new T.Color(o.skin).getHex(),hc=o.hc;
 const limb=(x,y,len,r,c,end)=>{const j=new T.Group();j.position.set(x,y,0);g.add(j);cyl(r,r*.75,len,c,0,-len/2,0,j);end(j,len);return j};
-const legs=[-1,1].map(k=>limb(k*.1,.92,.84,o.girl?.058:.075,o.girl?skin:0x1c2038,(j,l)=>{if(o.girl)cyl(.05,.045,.36,0x151a30,0,-.65,0,j);box(.12,.09,.25,0x221610,0,-l,.06,j)}));
-const arms=[-1,1].map(k=>limb(k*(o.girl?.23:.27),1.42,.58,.062,navy,(j,l)=>{ball(.064,navy,0,0,0,j);cyl(.05,.05,.04,0xf4f4f4,0,-l,0,j);ball(.048,skin,0,-l-.06,0,j)}));
+const joint=(x,y,p)=>{const j=new T.Group();j.position.set(x,y,0);p.add(j);return j};
+const legs=[-1,1].map(k=>{const h=joint(k*.1,.92,g),pc=0x1c2038;cyl(o.girl?.07:.085,o.girl?.052:.066,.43,o.girl?skin:pc,0,-.21,0,h);h.k=joint(0,-.43,h);ball(o.girl?.052:.066,o.girl?skin:pc,0,0,0,h.k);cyl(o.girl?.05:.062,o.girl?.038:.05,.42,o.girl?skin:pc,0,-.21,0,h.k);if(o.girl)cyl(.05,.044,.26,0x151a30,0,-.3,0,h.k);box(.12,.09,.25,0x221610,0,-.43,.06,h.k);return h});
+const arms=[-1,1].map(k=>{const sh=joint(k*(o.girl?.23:.27),1.42,g);ball(.072,navy,0,0,0,sh);cyl(.062,.052,.3,navy,0,-.15,0,sh);sh.e=joint(0,-.3,sh);ball(.052,navy,0,0,0,sh.e);cyl(.05,.043,.27,navy,0,-.135,0,sh.e);cyl(.046,.046,.035,0xf4f4f4,0,-.27,0,sh.e);ball(.048,skin,0,-.32,0,sh.e).scale.set(1,1.15,.8);return sh});
 cyl(o.girl?.19:.23,o.girl?.15:.19,.56,navy,0,1.2,0,g).scale.z=.65;
 cyl(.2,.2,.01,navy,0,1.48,0,g).scale.z=.65;
 box(.11,.3,.02,0xf6f6f6,0,1.33,.13,g);box(.045,.27,.02,0x7a1630,0,1.3,.145,g);for(const k of[-1,1]){box(.05,.3,.02,0x0d1532,k*.075,1.33,.14,g).rotation.z=-k*.25;ball(.014,0xd9b23a,.02,1.04+k*.04,.145,g)}box(.06,.07,.015,0xd9b23a,.12,1.3,.15,g);
-if(o.girl){cyl(.17,.29,.36,0x5a1a2e,0,.82,0,g).scale.z=.75;for(const y of[.74,.86])add(new T.TorusGeometry(y<.8?.255:.21,.006,4,24),L(0xd9b23a),0,y,0,g).rotation.x=1.57}else box(.38,.06,.25,0x0c0e16,0,.93,0,g);
+if(o.girl){cyl(.165,.19,.12,0x5a1a2e,0,.93,0,g).scale.z=.65;for(const h of legs){cyl(.095,.11,.3,0x5a1a2e,0,-.15,0,h).scale.z=.75;const hem=add(new T.TorusGeometry(.108,.007,6,24),L(0xd9b23a),0,-.29,0,h);hem.rotation.x=1.57;hem.scale.y=.75}}else box(.38,.06,.25,0x0c0e16,0,.93,0,g);
 cyl(.05,.055,.1,skin,0,1.55,0,g);const head=new T.Group();head.position.y=1.72;g.add(head);
 add(new T.SphereGeometry(.14,32,24),new T.MeshLambertMaterial({map:face(o)}),0,0,0,head).scale.y=1.12;
 const cap=add(new T.SphereGeometry(.152,24,14,0,6.29,0,1.25),L(hc),0,.02,-.012,head);cap.rotation.x=-.28;cap.scale.y=1.14;for(const k of[-1,1])ball(.028,skin,k*.14,-.01,0,head);
 const s=o.style;if(s=='long'||s=='bob')ball(.14,hc,0,s=='long'?-.14:-.05,-.07,head).scale.set(1.12,s=='long'?1.8:1.1,.65);if(s=='long'||s=='bob')for(const k of[-1,1])ball(.045,hc,k*.135,-.07,.02,head).scale.set(.7,s=='long'?3.2:2,.9);
 if(s=='pony'){ball(.06,hc,0,.07,-.16,head);ball(.055,hc,0,-.07,-.2,head).scale.y=2.6}if(s=='buns')for(const k of[-1,1])ball(.065,hc,k*.1,.15,-.04,head);if(s=='spiky')for(let i=0;i<14;i++){const c=add(new T.ConeGeometry(.035,.1,6),L(hc),R()*.2-.1,.15+R()*.02,R()*.16-.09,head);c.rotation.set(R()-.5,0,R()-.5)}
 for(let k=-2;k<=2;k++)ball(.038,hc,k*.045+o.part,.105-Math.abs(k)*.008,.112,head).scale.set(1.1,.7,.5);
-g.scale.set(o.h*.99,o.h,o.h*.99);return{g,legs,arms,head,o,ph:R()*7,look:0}}
+g.scale.set(o.h*.99,o.h,o.h*.99);const up=joint(0,.92,g);for(const m of[...g.children])if(m!==up&&!legs.includes(m)&&m.position.y>.93){g.remove(m);m.position.y-=.92;up.add(m)}return{g,up,legs,arms,head,o,ph:R()*7,look:0}}
 const skins=['#f6d3b8','#eec09c','#d9a577','#b97f55','#8d5a3a','#fbe0cc'],hairs=[0x14100e,0x3a2316,0x6b4423,0x1b1b2a,0xa5682f,0x5a1f1f,0xd2b276],eyes=['#4a2c17','#1f4f8a','#2f6b45','#222222','#8a5a1f','#5a3a8a'];
 const look=(n,girl,i,style)=>({name:n,girl,style,skin:skins[i*5%6],hc:hairs[i*3%7],eye:eyes[i*7%6],eh:7+i%4*2,tilt:(i%3-1)*.14,brow:3+i%3*1.5,bt:i%5-2,smile:[8,2,12,-4,6][i%5],blush:girl&&i%2==0,glasses:i%6==2,freck:i%7==3,part:(i%3-1)*.02,h:(girl?.91:.98)+((i*37)%10)/100});
 const NAMES=[['Mika Santos',1,'long'],['Jaren Cruz',0,'spiky'],['Bianca Lim',1,'bob'],['Theo Ramos',0,'short'],['Kyla Mendoza',1,'pony'],['Marco Dela Peña',0,'short'],['Sofia Alvarez',1,'buns'],['Enzo Navarro',0,'spiky'],['Hannah Uy',1,'long'],['Luis Ortega',0,'short'],['Czarina Vale',1,'pony'],['Paolo Reyes',0,'spiky'],['Denise Tan',1,'bob'],['Gabriel Sy',0,'short'],['Isabel Cortez',1,'long'],['Nathan Go',0,'spiky'],['Rhea Villanueva',1,'buns'],['Kenji Ocampo',0,'short']];
 const studs=[],who={};let ni=0;const MYSEAT=[1,4],LOST=[2,2];
-ROW.forEach((z,r)=>COL.forEach((x,c)=>{if(c==MYSEAT[0]&&r==MYSEAT[1]||c==LOST[0]&&r==LOST[1])return;const[n,gl,st]=NAMES[ni],p=person(look(n,gl,ni++,st));p.g.position.set(X(x),-.42,Z(z)+.55);p.g.rotation.y=Math.PI;studs.push(p);who[n.split(' ')[0]]=p}));
+ROW.forEach((z,r)=>COL.forEach((x,c)=>{if(c==MYSEAT[0]&&r==MYSEAT[1]||c==LOST[0]&&r==LOST[1])return;const[n,gl,st]=NAMES[ni],p=person(look(n,gl,ni++,st));p.g.position.set(X(x),-.42,Z(z)+.55);p.g.rotation.y=Math.PI;p.chair=chairs[x+"_"+z];p.z0=p.g.position.z;studs.push(p);who[n.split(' ')[0]]=p}));
 /* the victim's empty desk */
 for(let k=0;k<6;k++)ball(.04,[0xffffff,0xffd1dc][k%2],X(COL[2])+.25+R()*.15,.85+R()*.08,Z(ROW[2])+R()*.1);cyl(.04,.03,.14,0x9fd0e8,X(COL[2])+.32,.83,Z(ROW[2])+.05);
 const teach=person({...look('Ms. Clara Reyes',1,8,'buns'),skin:'#e9b894',hc:0x2a170f,glasses:true,blush:false,h:1});who['Ms.']=teach;teach.g.position.set(X(560),0,Z(285));
@@ -88,58 +89,83 @@ const say=(name,text,mood)=>()=>{const p=who[name.split(' ')[0]],o=name=='Rei'?M
 const think=text=>()=>{$('box').innerHTML=`<div class="sub">${text}</div>`;aim=null};
 const at=(p,f)=>()=>{f();p()};
 const script=[at(think('Hays… what do we have here.'),()=>aim=null),think('Nineteen faces. One of them knows something.'),
-at(say('Ms.','So, class. This is your new classmate.'),()=>path=[[1100,325],[720,318]]),
+at(say('Ms.','So, class. This is your new classmate.'),()=>path.push([1100,325],[720,318])),
 at(say('Jaren','Hold up! That’s literally an old man right there!','mad'),()=>stand=who.Jaren),
 say('Mika','Isn’t he hot for his age?','wow'),say('Bianca','Look how tall he is…','wow'),say('Theo','No way he’s a freshman.'),say('Kyla','Did you see those eyes?','wow'),
 at(say('Ms.','Jaren, sit down. Go ahead, introduce yourself.'),()=>stand=null),
 say('Rei','My name is Refardo Villam. I am here as your new classmate.'),say('Rei','My hobby is… I’m good at fighting.'),
 at(say('Sofia','He’s SO hot!','wow'),()=>cheer=1),say('Hannah','Refardo, sit beside me!','wow'),say('Czarina','Protect me anytime!','wow'),say('Marco','Good at fighting, huh? Yeah, right.','mad'),
 at(say('Ms.','Enough. Refardo, sit there. Last row, in the middle.'),()=>cheer=0),
-at(think(''),()=>{path=[[720,330],[520,340],[517,920],[626,920],[626,912]];seat=1;$('next').style.display='none'})];
+at(think(''),()=>{path.push([720,330],[520,340],[517,920],[626,920],[626,912]);seat=1;$('next').style.display='none'})];
 const after=[say('Ms.','Now, back to our lesson. Every contact leaves a trace.'),say('Denise','(whispering) He’s sitting near me next time.','wow'),say('Isabel','(whispering) That empty desk… she sat there.'),think('That desk. The girl in my file.'),think('Someone in this room knows. I’ll find out who.')];
 function next(){const f=script[step++];if(f)f()}
 $('next').onclick=next;next();
 let drag=null;const cv=rn.domElement;cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];aim=null};cv.onpointermove=e=>{if(drag){yaw-=(e.clientX-drag[0])*.008;pitch=Math.max(-1.2,Math.min(1,pitch-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]}};cv.onpointerup=cv.onpointercancel=()=>drag=null;
 const ease=(o,k,v,s)=>o[k]+=(v-o[k])*Math.min(1,s),turn=(a,b,s)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*Math.min(1,s);
-let ai=0,aw=8,fight=null,fought=0;
-/* Marco walks over and punches while the teacher's back is turned */
-function brawl(dt){const m=who.Marco,p=m.g.position,f=fight;stand=null;
-const go=(dz)=>{const q=f.path[0];if(!q)return true;const dx=X(q[0])-p.x,z=Z(q[1])-p.z,d=Math.hypot(dx,z);if(d<.06)f.path.shift();else{const k=Math.min(d,1.5*dt);p.x+=dx/d*k;p.z+=z/d*k;m.g.rotation.y=turn(m.g.rotation.y,Math.atan2(dx,z),dt*9)}return false};
-ease(p,'y',0,dt*6);const walking=f.path.length>0;m.legs.forEach((l,i)=>ease(l.rotation,'x',walking?Math.sin(t*8+i*3.14)*.5:0,dt*9));
-if(f.stage=='go'){$('box').innerHTML='<div class="sub">Marco gets up…</div>';if(go()){f.stage='hit';f.t=0}}
-else if(f.stage=='hit'){f.t+=dt;m.g.rotation.y=turn(m.g.rotation.y,Math.atan2(pos.x-p.x,pos.z-p.z),dt*9);
-ease(m.arms[1].rotation,'x',f.t<.7?.8:f.t<1.2?-1.75:-.1,dt*(f.t<.7?7:30));
-if(f.t>.8&&!f.done){f.done=1;f.shake=.7;f.down=1;$('pow').style.display='grid';navigator.vibrate&&navigator.vibrate(180)}
-if(f.t>1.3)$('pow').style.display='none';
-if(f.t>2.2&&!f.c){f.c=1;say('Rei','Nice punch. …Now I know who to watch.')()}
-if(f.t>7){f.stage='back';f.path=f.home.slice();$('box').innerHTML=''}}
-else{if(f.t>0){f.t=0;f.down=0}if(go()){p.set(f.seat.x,-.42,f.seat.z);m.g.rotation.y=Math.PI;m.legs.forEach(l=>l.rotation.x=-1.5);fight=null;fought=1;aim=null;aw=2;return}}
-if(walking||f.stage!='hit')m.arms.forEach((a,i)=>ease(a.rotation,'x',Math.sin(t*8+i*3.14)*.4,dt*8));
-f.shake=Math.max(0,f.shake-dt);
-if(!drag){yaw=turn(yaw,f.down?.25:Math.atan2(pos.x-p.x,pos.z-p.z),dt*5);pitch+=((f.down?.45:.05)-pitch)*Math.min(1,dt*6)}
-eyeY+=((f.down?.45:1.3)-eyeY)*Math.min(1,dt*(f.down?9:2.5))}
-function startFight(){const m=who.Marco,p=m.g.position,x=p.x*100+768,z=p.z*100+585;
-fight={stage:'go',t:0,shake:0,down:0,seat:p.clone(),path:[[734,z],[734,890],[700,905]],home:[[734,890],[734,z],[x,z]]};$('pow').style.display='none'}
+let ai=0,aw=4,fight=null,fought=0,walkPh=0,speed=0;
+const smooth=u=>u*u*(3-2*u),lerp=(a,b,u)=>a+(b-a)*u;
+/* keyframes: [time, value, value...] eased between poses like animation */
+function key(K,t){if(t<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(t<K[i][0]){const a=K[i-1],b=K[i],u=smooth((t-a[0])/(b[0]-a[0]));return b.slice(1).map((v,j)=>lerp(a[j+1],v,u))}return K[K.length-1].slice(1)}
+const bend=(j,x,e,dt,z=0,r=10)=>{ease(j.rotation,'x',x,dt*r);ease(j.rotation,'z',z,dt*r);ease(j.e.rotation,'x',e,dt*r)};
+function gait(p,ph,amp,dt){p.legs.forEach((l,i)=>{const a=ph+i*Math.PI;ease(l.rotation,'x',-Math.sin(a)*.48*amp,dt*14);ease(l.k.rotation,'x',Math.max(0,Math.cos(a))*.95*amp+.04,dt*14)})}
+function walk(p,path,dt,max){const q=path[0];p.v=p.v||0;if(!q){p.v=0;return false}
+const dx=X(q[0])-p.g.position.x,dz=Z(q[1])-p.g.position.z,d=Math.hypot(dx,dz),aim=Math.atan2(dx,dz),off=Math.abs(Math.atan2(Math.sin(aim-p.g.rotation.y),Math.cos(aim-p.g.rotation.y)));
+p.g.rotation.y=turn(p.g.rotation.y,aim,dt*8);p.v+=((off>.6?0:max)-p.v)*Math.min(1,dt*4);const m=Math.min(d,p.v*dt);p.g.position.x+=dx/d*m;p.g.position.z+=dz/d*m;p.ph+=m*5.2;if(d<.08)path.shift();
+gait(p,p.ph,Math.min(1,p.v/max+.15),dt);p.g.position.y=Math.abs(Math.sin(p.ph))*.025;p.arms.forEach((a,i)=>bend(a,Math.sin(p.ph+i*Math.PI)*.38,-.25,dt));return true}
+function startFight(){const m=who.Marco,p=m.g.position,x=p.x*100+768,z=p.z*100+585-18;m.v=0;
+fight={stage:'rise',t:0,hit:-1,seat:p.clone(),path:[[734,z],[734,912],[702,912]],home:[[734,912],[734,z],[x,z]]};$('box').innerHTML='<div class="sub">A chair scrapes behind you…</div>'}
+/* Rei's camera: [time, height, slide, yaw, pitch, roll] relative to the hit */
+const FALL=[[0,1.3,0,-1.57,.12,0],[.09,1.28,-.12,-.55,-.05,.42],[.3,1.1,-.25,-.35,.1,.7],[.72,.24,-.55,-.2,.62,1.15],[.85,.33,-.57,-.22,.55,1.05],[1,.25,-.58,-.2,.58,1.1],[2.2,.27,-.58,-.3,.5,1],[3.4,.68,-.5,-1.35,.42,.22],[6.8,.72,-.48,-1.45,.45,.08],[8,1.3,0,-1.57,.1,0],[9,1.3,0,-.1,-.05,0]];
+const reiHands=[-1,1].map(k=>{const g=new T.Group();cam.add(g);g.position.set(k*.2,-.42,-.5);g.visible=false;cyl(.045,.055,.36,0x17234a,0,0,.12,g).rotation.x=1.57;ball(.06,0xeec09c,0,0,-.09,g).scale.set(1,.6,1.2);return g});sc.add(cam);
+function brawl(dt){const m=who.Marco,p=m.g.position,f=fight;stand=null;f.t+=dt;
+const face=()=>m.g.rotation.y=turn(m.g.rotation.y,Math.atan2(pos.x-p.x,pos.z-p.z),dt*8);
+if(f.stage=='rise'){const u=smooth(Math.min(1,f.t/1.1));p.y=lerp(-.42,0,u);m.up.rotation.x=Math.sin(u*Math.PI)*.55;p.z=f.seat.z-.18*u;m.chair.position.z=.16*Math.min(1,u*2);m.legs.forEach(l=>{l.rotation.x=lerp(-1.5,0,u);l.k.rotation.x=lerp(1.5,0,u)});m.arms.forEach(a=>bend(a,-.6*(1-u),-.8*(1-u),dt));if(u==1){f.stage='go';f.t=0;$('box').innerHTML=''}}
+else if(f.stage=='go'){ease(m.up.rotation,'x',.06,dt*6);if(!walk(m,f.path,dt,1.05)){f.stage='stare';f.t=0;say('Marco','Hey, “tough guy.” Look at me.','mad')()}}
+else if(f.stage=='stare'){face();gait(m,0,0,dt);ease(m.up.rotation,'x',.22,dt*3);m.arms.forEach((a,i)=>bend(a,-.1,-.5,dt,i?.12:-.12));if(f.t>2.4){f.stage='punch';f.t=0;$('box').innerHTML=''}}
+else if(f.stage=='punch'){face();
+/* time: twist, lean, punchShoulder, punchElbow, guardShoulder, guardElbow */
+const[tw,ln,ps,pe,gs,ge]=key([[0,0,.15,-.3,-.8,-.3,-.8],[.55,-.75,-.08,.65,-2.2,-1.1,-1.6],[.72,-.82,-.1,.75,-2.3,-1.15,-1.6],[.86,.62,.34,-1.45,-.04,-.3,-2],[1.3,.85,.38,-1.1,-.25,-.25,-2],[2.2,0,.05,-.1,-.3,0,-.2]],f.t);
+m.up.rotation.set(ln,tw,0);const r=m.arms[0],l=m.arms[1];r.rotation.set(ps,0,0);r.e.rotation.x=pe;l.rotation.set(gs,0,0);l.e.rotation.x=ge;
+m.legs[0].rotation.x=f.t>.8&&f.t<1.8?.25:-.2;m.legs[1].rotation.x=f.t>.8&&f.t<1.8?-.5:.1;m.legs[1].k.rotation.x=f.t>.8&&f.t<1.8?.45:.1;
+if(f.t>=.86&&f.hit<0){f.hit=0;f.stop=.13;$('pow').style.display='grid';navigator.vibrate&&navigator.vibrate(180)}
+if(f.t>2.4){f.stage='after';f.t=0}}
+else if(f.stage=='after'){face();gait(m,0,0,dt);ease(m.up.rotation,'x',.18,dt*4);ease(m.up.rotation,'y',0,dt*4);bend(m.arms[0],-.7+(f.t<1.2?Math.sin(f.t*28)*.18:0),-1.4,dt);bend(m.arms[1],0,-.2,dt);
+if(f.t>.6&&!f.a){f.a=1;say('Rei','(wipes lip) Nice punch. Now I know who to watch.')()}
+if(f.t>4.6){f.stage='back';$('box').innerHTML=''}}
+else if(f.stage=='back'){ease(m.up.rotation,'x',0,dt*5);if(f.home.length)walk(m,f.home,dt,.95);else{m.g.rotation.y=turn(m.g.rotation.y,Math.PI,dt*7);if(Math.abs(Math.cos(m.g.rotation.y)+1)<.02){f.stage='sit';f.t=0}}}
+else{const u=smooth(Math.min(1,f.t/1));p.y=lerp(0,-.42,u);p.z=f.seat.z-.18*(1-u);m.chair.position.z=.16*Math.min(1,(1-u)*2);m.up.rotation.x=Math.sin(u*Math.PI)*.5;m.legs.forEach(l=>{l.rotation.x=lerp(0,-1.5,u);l.k.rotation.x=lerp(0,1.5,u)});if(u==1&&f.hit>9){fight=null;fought=1;aw=2.5;return}}
+/* camera */
+if(f.hit<0){const look=Math.atan2(pos.x-p.x,pos.z-p.z);if(f.stage!='rise'){yaw=turn(yaw,look,dt*4);pitch+=((f.stage=='punch'?.14:.1)-pitch)*Math.min(1,dt*4)}else yaw=turn(yaw,-.6,dt*2);eyeY=1.3}
+else{if(f.stop>0)f.stop-=dt;else f.hit+=dt;const[h,sx,yw,pt,rl]=key(FALL,f.hit);eyeY=h;pos.x=X(626)+sx;yaw=yw;pitch=pt;f.roll=rl;
+if(f.hit>.35)$('pow').style.display='none';
+$('vig').style.opacity=Math.max(0,Math.min(1,1.2-f.hit/5));rn.domElement.style.filter=f.hit<3?`blur(${Math.max(0,3.5-f.hit*1.3)}px)`:'';
+reiHands.forEach((h2,i)=>{h2.visible=f.hit>1.9&&f.hit<4;h2.position.y=-.5+Math.min(.14,(f.hit-1.9)*.2)});
+myChair.rotation.x=lerp(0,1.35,smooth(Math.min(1,Math.max(0,(f.hit-.15)/.6))));myChair.position.y=myChair.rotation.x*.12;myChair.position.z=myChair.rotation.x*.25;
+if(f.hit>7){const u=smooth(Math.min(1,f.hit-7));myChair.rotation.x=1.35*(1-u);myChair.position.y=myChair.rotation.x*.12;myChair.position.z=myChair.rotation.x*.25}}}
 function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000||0);last=n;t+=dt;
-if(path.length){const q=path[0],dx=X(q[0])-pos.x,dz=Z(q[1])-pos.z,d=Math.hypot(dx,dz);if(d<.07)path.shift();else{const m=Math.min(d,(seat?1.9:1.6)*dt);pos.x+=dx/d*m;pos.z+=dz/d*m;if(seat&&!drag)yaw=turn(yaw,Math.atan2(-dx,-dz),dt*4)}}
-else if(seat&&!fight){eyeY+=(1.3-eyeY)*Math.min(1,dt*3);if(!class_){class_=1;yaw=0;pitch=-.05;aw=1}}
-if(!seat&&!drag){if(aim){const p=aim.g.position,dx=p.x-pos.x,dz=p.z-pos.z;yaw=turn(yaw,Math.atan2(-dx,-dz),dt*3);pitch+=(Math.atan2(1.6*aim.o.h+p.y-eyeY,Math.hypot(dx,dz))-pitch)*Math.min(1,dt*3)}else if(step<3)yaw=turn(yaw,1.2+Math.sin(t*.7)*.55,dt*2);else yaw=turn(yaw,2.9,dt*2)}
-cam.position.set(pos.x,eyeY+(path.length?Math.sin(t*8)*.03:Math.sin(t*1.4)*.006),pos.z);const sh=fight?fight.shake:0;cam.position.x+=(R()-.5)*sh*.2;cam.position.y+=(R()-.5)*sh*.2;cam.rotation.set(pitch,yaw,(R()-.5)*sh*.25+(fight&&fight.down?.35:0));
+if(path.length){const q=path[0],dx=X(q[0])-pos.x,dz=Z(q[1])-pos.z,d=Math.hypot(dx,dz);if(d<.07)path.shift();else{speed+=((seat?1.6:1.35)-speed)*Math.min(1,dt*3);const m=Math.min(d,speed*dt);pos.x+=dx/d*m;pos.z+=dz/d*m;walkPh+=m*4.6;if(seat&&!drag)yaw=turn(yaw,Math.atan2(-dx,-dz),dt*4)}}
+else{speed=0;if(seat&&!fight){if(!class_){eyeY+=(1.3-eyeY)*Math.min(1,dt*2.5);yaw=turn(yaw,0,dt*4);if(Math.abs(eyeY-1.3)<.03){class_=1;pitch=-.05;aw=2}}}}
+if(!seat&&!drag){if(aim){const p=aim.g.position,dx=p.x-pos.x,dz=p.z-pos.z;yaw=turn(yaw,Math.atan2(-dx,-dz),dt*3);pitch+=(Math.atan2(1.6*aim.o.h+p.y-eyeY,Math.hypot(dx,dz))-pitch)*Math.min(1,dt*3)}else yaw=turn(yaw,step<3?2.08+Math.sin(t*.7)*.3:2.9,dt*2)}
 if(fight)brawl(dt);
-if(class_){if(!fight&&(aw-=dt)<0){if(ai==2&&!fought){startFight()}else{const f=after[ai++];if(f){f();aw=4.5}else{const b=$('next');b.textContent='Go now?';b.style.display='block';b.onclick=()=>location.href='story7.html';$('box').innerHTML='';aw=1e9}}}wrote=Math.min(lesson.length,wrote<34?34:wrote+dt*7);chalk(wrote|0)}
-/* teacher: write on the board, turn, explain */
-const tg=teach.g,writing=class_&&(fight||t%11<6),tx=writing?X(380+((wrote*9)%650)):X(560);
-const moving=Math.abs(tx-tg.position.x)>.08;tg.position.x+=Math.max(-dt,Math.min(dt,tx-tg.position.x));
-tg.rotation.y=turn(tg.rotation.y,writing?Math.PI:Math.atan2(pos.x-tg.position.x,pos.z-tg.position.z)*(class_?.3:1),dt*5);
-teach.legs.forEach((l,i)=>l.rotation.x=moving?Math.sin(t*7+i*3.14)*.3:0);
-ease(teach.arms[1].rotation,'x',writing?-2.1+Math.sin(t*13)*.12:-.4-Math.max(0,Math.sin(t*2.2))*.8,dt*7);ease(teach.arms[0].rotation,'x',writing?0:-.3+Math.sin(t*1.7)*.25,dt*5);teach.head.rotation.y=writing?0:Math.sin(t*.8)*.35;
-/* students: take notes, fidget, glance at the new guy */
-for(const s of studs){if(fight&&s==who.Marco)continue;const scared=fight&&fight.done;const up=stand==s,p=s.g.position;ease(p,'y',up?0:-.42,dt*6);s.legs.forEach(l=>ease(l.rotation,'x',up?0:-1.5,dt*7));
-const a=Math.atan2(pos.x-p.x,pos.z-p.z)-s.g.rotation.y,rel=Math.atan2(Math.sin(a),Math.cos(a)),glance=scared?false:!class_?step>2:Math.sin(t*.55+s.ph*2)>(s.o.girl?.35:.9);
-ease(s.head.rotation,'y',scared?Math.sign(s.g.position.x-pos.x||1)*.8:glance?Math.max(-1.35,Math.min(1.35,rel)):Math.sin(t*.4+s.ph)*.15,dt*4);ease(s.head.rotation,'x',scared?.6:class_&&!glance?.25:0,dt*3);
-const hype=cheer&&s.o.girl,write=class_&&!glance;
-s.arms.forEach((r,i)=>{ease(r.rotation,'x',up?(i?-1.5:0):hype?-2.3+Math.sin(t*9+s.ph)*.25:write&&i?-1.05+Math.sin(t*9+s.ph)*.07:-.75,dt*8);ease(r.rotation,'z',hype?(i?-.45:.45):0,dt*6)});
-s.g.rotation.z=Math.sin(t*.9+s.ph)*.012}
+if(class_){if(!fight&&(aw-=dt)<0){if(ai==2&&!fought)startFight();else{const f=after[ai++];if(f){f();aw=4.5}else{const b=$('next');b.textContent='Go now?';b.style.display='block';b.onclick=()=>location.href='story7.html';$('box').innerHTML='';aw=1e9}}}}
+cam.position.set(pos.x,eyeY+(path.length?Math.sin(walkPh*2)*.022:Math.sin(t*1.4)*.005),pos.z);
+const jolt=fight&&fight.hit>=0&&fight.hit<1.1?(1.1-fight.hit)*(fight.hit>.7?.06:.025):0;cam.position.x+=(R()-.5)*jolt;cam.position.y+=(R()-.5)*jolt;cam.rotation.set(pitch,yaw,fight&&fight.roll||0);
+/* teacher: writes with her back to the class, follows the line she is on */
+const tg=teach.g,writing=class_&&(fight||t%12<7),line=lesson.slice(0,wrote|0).split('\n').pop(),tx=writing?X(709)+((40+(bg.measureText(line).width||0))/1024-.5)*6.05-.27:X(560),dx=tx-tg.position.x,moving=Math.abs(dx)>.08;
+tg.position.x+=Math.max(-dt*.7,Math.min(dt*.7,dx));tg.rotation.y=turn(tg.rotation.y,writing?Math.PI:Math.atan2(pos.x-tg.position.x,pos.z-tg.position.z)*(class_?.3:1),dt*4);
+if(moving){teach.ph+=dt*5}gait(teach,teach.ph,moving?.6:0,dt);
+if(writing){bend(teach.arms[0],-1.9+Math.sin(t*11)*.07,-.6+Math.sin(t*14)*.12,dt);bend(teach.arms[1],0,-.15,dt)}else{const g2=Math.max(0,Math.sin(t*2));bend(teach.arms[0],-.35-g2*.4,-.6-g2*.7,dt);bend(teach.arms[1],-.25,-1.2,dt)}
+if(writing&&Math.abs(dx)<.15&&Math.cos(tg.rotation.y)<-.97&&teach.arms[0].rotation.x<-1.5&&wrote<lesson.length){wrote=Math.min(lesson.length,wrote+dt*7);chalk(wrote|0)}
+teach.head.rotation.y=writing?0:Math.sin(t*.8)*.3;
+/* students */
+const m=who.Marco.g.position;
+for(const s of studs){if(fight&&s==who.Marco)continue;const p=s.g.position,buddy=s==who.Jaren&&fight&&(fight.hit<5),up=stand==s||buddy,shock=fight&&fight.hit>=0&&fight.hit<1.2,scared=fight&&fight.hit>=1.2;
+ease(p,'y',up?0:-.42,dt*4);{const u=Math.max(0,Math.min(1,(p.y+.42)/.42));p.z=s.z0-.18*u;s.chair.position.z=.16*Math.min(1,u*2)}s.legs.forEach(l=>{ease(l.rotation,'x',up?0:-1.5,dt*5);ease(l.k.rotation,'x',up?0:1.5,dt*5)});
+const watch=fight&&!scared,tx2=watch?(fight.hit<0?m.x:pos.x):pos.x,tz2=watch?(fight.hit<0?m.z:pos.z):pos.z,a=Math.atan2(tx2-p.x,tz2-p.z)-s.g.rotation.y,rel=Math.atan2(Math.sin(a),Math.cos(a)),glance=!scared&&(watch||(!class_?true:Math.sin(t*.55+s.ph*2)>(s.o.girl?.35:.9)));
+ease(s.head.rotation,'y',scared?Math.sin(s.ph)*.25:glance?Math.max(-1.3,Math.min(1.3,rel-s.up.rotation.y)):Math.sin(t*.4+s.ph)*.12,dt*(shock?9:3+s.ph%2));
+ease(s.head.rotation,'x',scared?.55:class_&&!glance?.25:0,dt*3);ease(s.up.rotation,'x',shock?-.18:scared?.2:class_&&!glance?.12:0,dt*(shock?12:3));ease(s.up.rotation,'y',glance?Math.max(-.5,Math.min(.5,rel*.3)):0,dt*3);
+const hype=cheer&&s.o.girl;s.arms.forEach((r,i)=>{const k=i?1:-1;
+if(shock&&s.o.girl)bend(r,-1,-2,dt,-k*.25,14);else if(hype)bend(r,-.9,-2.1+Math.sin(t*5+s.ph)*.12,dt,-k*.3,6);else if(up)bend(r,buddy?-.55:-.1,buddy?-1.9:-.2,dt,buddy?-k*.35:0,6);else if(scared)bend(r,-.35,-.9,dt,0,4);else if(class_&&!glance&&i==0)bend(r,-.65,-1+Math.sin(t*8+s.ph)*.08,dt,0,8);else bend(r,-.6,-.95,dt,0,6)})}
 mn.rotation.z=-t*.00175;rn.render(sc,cam)}
 requestAnimationFrame(loop);
 </script></body></html>
